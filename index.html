@@ -449,6 +449,12 @@
       border-color: inherit !important;
     }
 
+    #viewInsertBtn:hover {
+      background-color: inherit !important;
+      color: inherit !important;
+      border-color: inherit !important;
+    }
+
     .no-results-banner {
       font-size: 0.8rem;
       color: #9ca3af;
@@ -672,6 +678,7 @@
         <div class="viewer-footer">
           <button class="btn" id="downloadCurrentBtn" disabled>Download this question</button>
           <button class="btn btn-secondary" id="viewMSBtn" disabled>View Mark Scheme</button>
+          <button class="btn btn-secondary" id="viewInsertBtn" disabled>View Insert</button>
         </div>
       </div>
     </div>
@@ -736,6 +743,7 @@
       const viewerImg = document.getElementById("viewerImg");
       const downloadCurrentBtn = document.getElementById("downloadCurrentBtn");
       const viewMSBtn = document.getElementById("viewMSBtn");
+      const viewInsertBtn = document.getElementById("viewInsertBtn");
 
       let currentQuestions = [];
       // Load questions immediately on page load
@@ -863,6 +871,7 @@
           viewerImg.style.display = "none";
           downloadCurrentBtn.disabled = true;
           viewMSBtn.disabled = true;
+          viewInsertBtn.disabled = true;
           return;
         }
 
@@ -888,6 +897,7 @@
 
         downloadCurrentBtn.disabled = false;
         viewMSBtn.disabled = false;
+        viewInsertBtn.disabled = false;
       }
 
       function downloadCurrent() {
@@ -916,6 +926,21 @@
           `https://bestexamhelp.com/exam/cambridge-igcse/geography-0460/` +
           `${yr}/0460_${session}${yy}_ms_${variant}.pdf${fragment}`;
 
+        window.open(url, "_blank");
+      }
+      
+      function viewInsert() {
+        if (!currentQuestion) return;
+      
+        const yr = String(currentQuestion.year);
+        const yy = yr.slice(-2);
+        const session = currentQuestion.session.toLowerCase();
+        const variant = currentQuestion.variant;
+      
+        const url =
+          `https://bestexamhelp.com/exam/cambridge-igcse/geography-0460/` +
+          `${yr}/0460_${session}${yy}_ms_${variant}.pdf`;
+      
         window.open(url, "_blank");
       }
 
@@ -965,6 +990,8 @@
 
       downloadCurrentBtn.addEventListener("click", downloadCurrent);
       viewMSBtn.addEventListener("click", viewMarkScheme);
+      viewInsertBtn.addEventListener("click", viewInsert);
+
 
 
       updateResults();
