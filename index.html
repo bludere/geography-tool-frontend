@@ -178,6 +178,24 @@
       margin-right: 0.15rem;
     }
 
+    .text-filter-input {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.7rem;
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.82rem;
+    }
+
+    .text-filter-input:focus,
+    .sort-select:focus {
+      outline: 2px solid rgba(59, 130, 246, 0.2);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
     .actions-row {
       margin-top: 1.5rem;
       display: flex;
@@ -268,6 +286,31 @@
       font-weight: 500;
     }
 
+    .results-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sort-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .sort-select {
+      min-width: 190px;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.65rem;
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.8rem;
+    }
+
     .results-layout {
       display: flex;
       gap: 1.25rem;
@@ -277,6 +320,12 @@
     }
 
     @media (max-width: 800px) {
+      .results-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
       .results-layout {
         flex-direction: column;
       }
@@ -633,6 +682,17 @@
             </label>
           </div>
         </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Question Number</div>
+          <input
+            id="questionNumberInput"
+            class="text-filter-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="e.g. 1, 3, 5-7"
+          >
+        </div>
       </div>
 
       <div class="actions-row">
@@ -649,6 +709,16 @@
   <section class="results-shell">
     <div class="results-header">
       <h2 class="results-title">Questions</h2>
+      <div class="results-controls">
+        <label class="sort-control" for="sortSelect">
+          <span>Sort by year</span>
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Default order</option>
+            <option value="year-desc">Year: newest first</option>
+            <option value="year-asc">Year: oldest first</option>
+          </select>
+        </label>
+      </div>
     </div>
     <div class="no-results-banner" id="noResultsText">
       No questions yet. Choose a theme/topic and hit “Find Questions”.
@@ -685,14 +755,13 @@
   </section>
 
   <footer>
-    Built for automated exam preparation by Rayyaan Shetty
+    Built for streamlined exam preparation
   </footer>
 
   <script>
     (function () {
       let ALL_QUESTIONS = [];
       const R2_BASE = "https://pub-12b6c58b56554c82a1bec5b329985388.r2.dev";
-      // CORS proxy Worker (replace YOUR_WORKER_SUBDOMAIN with your Cloudflare subdomain)
       const DATA_ENDPOINT = "https://geography-tool-worker.rayyaan-shetty.workers.dev/data.json";
 
       async function loadQuestions() {
@@ -730,6 +799,8 @@
       const searchBtn = document.getElementById("searchBtn");
       const clearBtn = document.getElementById("clearBtn");
       const loadingInline = document.getElementById("loadingInline");
+      const questionNumberInput = document.getElementById("questionNumberInput");
+      const sortSelect = document.getElementById("sortSelect");
 
       const noResultsText = document.getElementById("noResultsText");
       const questionList = document.getElementById("questionList");
@@ -746,6 +817,7 @@
       const viewInsertBtn = document.getElementById("viewInsertBtn");
 
       let currentQuestions = [];
+      let currentSort = sortSelect.value;
       // Load questions immediately on page load
       loadQuestions();
       let currentQuestion = null;
@@ -792,8 +864,42 @@
         });
       }
 
-      function filterQuestions(themes, topics) {
-        if (themes.length === 0 && topics.length === 0) {
+      function parseQuestionNumbers(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return null;
+
+        const numbers = new Set();
+        const tokens = raw.split(",");
+
+        tokens.forEach(token => {
+          const cleaned = token.trim();
+          if (!cleaned) return;
+
+          const rangeMatch = cleaned.match(/^(\d+)\s*-\s*(\d+)$/);
+          if (rangeMatch) {
+            const start = Number(rangeMatch[1]);
+            const end = Number(rangeMatch[2]);
+            if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+
+            const low = Math.min(start, end);
+            const high = Math.max(start, end);
+            for (let num = low; num <= high && num - low < 100; num += 1) {
+              numbers.add(num);
+            }
+            return;
+          }
+
+          const numericToken = cleaned.match(/^\d+$/);
+          if (numericToken) {
+            numbers.add(Number(cleaned));
+          }
+        });
+
+        return numbers.size ? numbers : null;
+      }
+
+      function filterQuestions(themes, topics, questionNumbers) {
+        if (themes.length === 0 && topics.length === 0 && !questionNumbers) {
           return ALL_QUESTIONS.slice();
         }
         return ALL_QUESTIONS.filter(q => {
@@ -801,8 +907,113 @@
             const hasTag = Array.isArray(q.tags) && topics.some(t => q.tags.includes(t));
             if (!hasTag) return false;
           }
+
+          if (questionNumbers && !questionNumbers.has(Number(q.question_number))) {
+            return false;
+          }
+
           return true;
         });
+      }
+
+      function getQuestionId(q) {
+        return `${q.year}-${q.session}-${q.paper}-${q.variant}-${q.question_number}`;
+      }
+
+      function getNumericValue(value, fallback = Number.MAX_SAFE_INTEGER) {
+        const num = Number(value);
+        return Number.isFinite(num) ? num : fallback;
+      }
+
+      function getPaperSortValue(paper) {
+        const match = String(paper || "").match(/\d+/);
+        return match ? Number(match[0]) : Number.MAX_SAFE_INTEGER;
+      }
+
+      function getSessionSortValue(session) {
+        const cleaned = String(session || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z]/g, "");
+
+        if (!cleaned) return Number.MAX_SAFE_INTEGER;
+
+        if (
+          cleaned === "m" ||
+          cleaned === "fm" ||
+          cleaned === "febmar" ||
+          cleaned === "februarymarch" ||
+          cleaned === "march" ||
+          cleaned.startsWith("feb")
+        ) {
+          return 1;
+        }
+
+        if (
+          cleaned === "s" ||
+          cleaned === "mj" ||
+          cleaned === "mayjune" ||
+          cleaned === "summer" ||
+          cleaned.startsWith("may") ||
+          cleaned.startsWith("jun")
+        ) {
+          return 2;
+        }
+
+        if (
+          cleaned === "w" ||
+          cleaned === "on" ||
+          cleaned === "octnov" ||
+          cleaned === "octobernovember" ||
+          cleaned === "winter" ||
+          cleaned.startsWith("oct") ||
+          cleaned.startsWith("nov")
+        ) {
+          return 3;
+        }
+
+        return Number.MAX_SAFE_INTEGER;
+      }
+
+      function compareQuestionsByDate(a, b) {
+        const yearDiff = getNumericValue(a.year, 0) - getNumericValue(b.year, 0);
+        if (yearDiff !== 0) return yearDiff;
+
+        const sessionDiff = getSessionSortValue(a.session) - getSessionSortValue(b.session);
+        if (sessionDiff !== 0) return sessionDiff;
+
+        const paperDiff = getPaperSortValue(a.paper) - getPaperSortValue(b.paper);
+        if (paperDiff !== 0) return paperDiff;
+
+        const variantDiff = getNumericValue(a.variant) - getNumericValue(b.variant);
+        if (variantDiff !== 0) return variantDiff;
+
+        const questionDiff = getNumericValue(a.question_number, 0) - getNumericValue(b.question_number, 0);
+        if (questionDiff !== 0) return questionDiff;
+
+        return getQuestionId(a).localeCompare(getQuestionId(b));
+      }
+
+      function getSortedQuestions(questions) {
+        const list = questions.slice();
+
+        if (currentSort === "year-desc") {
+          return list.sort((a, b) => {
+            const yearDiff = getNumericValue(b.year, 0) - getNumericValue(a.year, 0);
+            if (yearDiff !== 0) return yearDiff;
+            return compareQuestionsByDate(b, a);
+          });
+        }
+
+        if (currentSort === "year-asc") {
+          return list.sort((a, b) => {
+            const yearDiff = getNumericValue(a.year, 0) - getNumericValue(b.year, 0);
+            if (yearDiff !== 0) return yearDiff;
+            return compareQuestionsByDate(a, b);
+          });
+        }
+
+        return list;
       }
 
       function renderQuestionList(questions) {
@@ -818,7 +1029,7 @@
         questions.forEach(q => {
           const item = document.createElement("div");
           item.className = "question-item";
-          item.dataset.id = `${q.year}-${q.session}-${q.paper}-${q.variant}-${q.question_number}`;
+          item.dataset.id = getQuestionId(q);
 
           const title = document.createElement("div");
           title.className = "question-item-title";
@@ -850,7 +1061,7 @@
         items.forEach(item => {
           if (
             currentQuestion &&
-            item.dataset.id === `${currentQuestion.year}-${currentQuestion.session}-${currentQuestion.paper}-${currentQuestion.variant}-${currentQuestion.question_number}`
+            item.dataset.id === getQuestionId(currentQuestion)
           ) {
             item.classList.add("active");
           } else {
@@ -948,25 +1159,32 @@
       function handleSearch() {
         const themes = getSelectedThemes();
         const topics = getSelectedTopics();
+        const questionNumbers = parseQuestionNumbers(questionNumberInput.value);
 
         setLoading(true);
 
-        currentQuestions = filterQuestions(themes, topics);
+        currentQuestions = filterQuestions(themes, topics, questionNumbers);
         updateResults();
         setLoading(false);
       }
 
       function updateResults() {
-        if (!currentQuestions.length) {
+        const sortedQuestions = getSortedQuestions(currentQuestions);
+
+        if (!sortedQuestions.length) {
           noResultsText.style.display = "block";
           setCurrentQuestion(null);
         } else {
           noResultsText.style.display = "none";
         }
 
-        renderQuestionList(currentQuestions);
-        if (currentQuestions.length > 0) {
-          setCurrentQuestion(currentQuestions[0]);
+        renderQuestionList(sortedQuestions);
+        if (sortedQuestions.length > 0) {
+          const selectedId = currentQuestion ? getQuestionId(currentQuestion) : null;
+          const preservedQuestion = selectedId
+            ? sortedQuestions.find(q => getQuestionId(q) === selectedId)
+            : null;
+          setCurrentQuestion(preservedQuestion || sortedQuestions[0]);
         } else {
           setCurrentQuestion(null);
         }
@@ -977,7 +1195,13 @@
       clearBtn.addEventListener("click", () => {
         clearThemes();
         clearTopics();
+        questionNumberInput.value = "";
         currentQuestions = [];
+        updateResults();
+      });
+
+      sortSelect.addEventListener("change", () => {
+        currentSort = sortSelect.value;
         updateResults();
       });
 
@@ -1008,7 +1232,6 @@
 </div>
 <script>
   const allowedDomain = "@dais.edu.in";
-
   const sendOtpBtn = document.getElementById("sendOtpBtn");
   const verifyOtpBtn = document.getElementById("verifyOtpBtn");
   const otpInput = document.getElementById("otpInput");
