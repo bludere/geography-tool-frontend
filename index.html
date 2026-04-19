@@ -85,16 +85,136 @@
       color: var(--text-muted);
     }
 
-    .filters-row {
+    .login-shell {
+      position: relative;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.22), transparent 30rem),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.18), transparent 28rem),
+        linear-gradient(135deg, #eefbf7 0%, #f8fbff 48%, #ffffff 100%);
+    }
+
+    .login-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(18px);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .login-orb-a {
+      width: 14rem;
+      height: 14rem;
+      top: 8%;
+      left: 8%;
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    .login-orb-b {
+      width: 18rem;
+      height: 18rem;
+      right: 6%;
+      bottom: 10%;
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .login-panel {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(340px, 420px);
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .login-hero {
+      padding: 2.25rem;
+      border-radius: 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.82)),
+        linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.08));
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .login-hero h1 {
+      margin: 1rem 0 0.6rem;
+      font-size: clamp(2.35rem, 4vw, 3.45rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #0f172a;
+    }
+
+    .login-hero p {
+      margin: 0;
+      max-width: 34rem;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .login-feature-list {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+    }
+
+    .login-feature-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      color: #1e293b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.9fr) minmax(0, 2fr) minmax(220px, 0.95fr);
       gap: 1.25rem;
       margin-top: 1.25rem;
+      align-items: start;
     }
 
     .filter-group {
-      min-width: 220px;
-      flex: 1;
+      min-width: 0;
+      padding: 1rem 1.05rem 1.05rem;
+      border-radius: 1rem;
+      border: 1px solid #e8edf4;
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .topics-group {
+      border-color: #dce7f5;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
     }
 
     .filter-label {
@@ -148,34 +268,42 @@
     .theme-pill.t3 { background-color: #f97316; }
 
     .topics-container {
-      margin-top: 0.5rem;
+      margin-top: 0.65rem;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.25rem 0.8rem;
-    }
-
-    @media (min-width: 768px) {
-      .topics-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem 0.85rem;
     }
 
     .topic-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.35rem;
-      font-size: 0.78rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 0.5rem;
+      padding: 0.3rem 0.35rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      line-height: 1.22;
       color: #374151;
+      transition: background-color 150ms ease;
     }
 
     .topic-option input {
-      margin-top: 0.05rem;
+      margin-top: 0.12rem;
       accent-color: var(--accent);
+    }
+
+    .topic-option:hover {
+      background-color: rgba(59, 130, 246, 0.05);
+    }
+
+    .topic-option span {
+      display: block;
     }
 
     .topic-code {
       font-weight: 600;
       margin-right: 0.15rem;
+      color: #111827;
     }
 
     .text-filter-input {
@@ -187,6 +315,7 @@
       background: #ffffff;
       color: #111827;
       font-size: 0.82rem;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .text-filter-input:focus,
@@ -319,6 +448,20 @@
       min-height: 320px;
     }
 
+    @media (max-width: 1120px) {
+      .login-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-row {
+        grid-template-columns: minmax(220px, 0.95fr) minmax(0, 1.5fr);
+      }
+
+      .question-group {
+        grid-column: 1 / -1;
+      }
+    }
+
     @media (max-width: 800px) {
       .results-header {
         align-items: flex-start;
@@ -326,8 +469,33 @@
         gap: 0.6rem;
       }
 
+      .login-shell {
+        padding: 1.25rem 0.9rem;
+      }
+
+      .login-hero,
+      .login-card {
+        padding: 1.35rem;
+      }
+
+      .filters-row {
+        grid-template-columns: 1fr;
+      }
+
       .results-layout {
         flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topics-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topics-container {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -521,38 +689,155 @@
       background-color: #10b981;
       padding-bottom: 1.5rem;
     }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 1.45rem;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 22px 56px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(14px);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-card-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+
+    .login-card-header p {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #64748b;
+    }
+
+    .login-label {
+      margin-top: 1.2rem;
+      margin-bottom: 0.45rem;
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 0.82rem 0.95rem;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.85rem;
+      background: #f8fafc;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .login-input:focus {
+      outline: none;
+      border-color: #60a5fa;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 0.85rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease, background-color 140ms ease;
+    }
+
+    .login-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .login-btn-primary {
+      margin-top: 0.95rem;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+    }
+
+    .login-btn-success {
+      margin-top: 1rem;
+      display: none;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+    }
+
+    .login-error {
+      color: #dc2626;
+      margin-top: 1rem;
+      display: none;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .login-note {
+      margin-top: 1.2rem;
+      padding: 0.95rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid #fde68a;
+      background: linear-gradient(180deg, #fffbea 0%, #fffbeb 100%);
+      color: #92400e;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
   </style>
 </head>
 <body>
-  <div id="loginGate" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:1rem;background:#ffffff;">
-    <h1 style="font-size:1.9rem;margin-bottom:0.3rem;font-weight:600;color:#111827;">Exam Planet</h1>
-    <p id="loginMsg" style="margin-bottom:2rem;color:#6b7280;font-size:0.95rem;">Sign in with your school email to continue</p>
+  <div id="loginGate" class="login-shell">
+    <div class="login-orb login-orb-a"></div>
+    <div class="login-orb login-orb-b"></div>
 
-    <div style="background:white;padding:2rem 2.2rem;border-radius:1rem;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(0,0,0,0.06);width:340px;max-width:90%;text-align:left;">
-      
-      <label style="font-size:0.85rem;font-weight:600;color:#374151;display:block;margin-bottom:0.4rem;">School Email</label>
-      <input id="emailInput" type="email" placeholder="Enter Email Here"
-        style="padding:0.65rem 0.9rem;font-size:0.95rem;border:1px solid #d1d5db;border-radius:0.5rem;width:100%;margin-bottom:1rem;background:#f9fafb;">
+    <div class="login-panel">
+      <section class="login-hero">
+        <span class="login-badge">DAIS Geography Hub</span>
+        <h1>Exam Planet</h1>
+        <p id="loginMsg">Fast, focused geography revision for Dhirubhai Ambani International School. Sign in with your school email to jump straight into topic practice, question targeting, and mark scheme review.</p>
+        <div class="login-feature-list">
+          <span class="login-feature-chip">OTP sign-in</span>
+          <span class="login-feature-chip">Topic-based search</span>
+          <span class="login-feature-chip">Question number filter</span>
+          <span class="login-feature-chip">Paper viewer</span>
+        </div>
+      </section>
 
-      <button id="sendOtpBtn"
-        style="width:100%;padding:0.7rem 1rem;font-size:0.95rem;border:none;border-radius:0.5rem;background:#3b82f6;color:white;cursor:pointer;font-weight:600;">
-        Send OTP
-      </button>
+      <section class="login-card">
+        <div class="login-card-header">
+          <h2>Welcome back</h2>
+          <p>Use your DAIS email to receive a one-time password and continue to the question bank.</p>
+        </div>
 
-      <input id="otpInput" type="text" placeholder="Enter OTP"
-        style="padding:0.65rem 0.9rem;font-size:0.95rem;border:1px solid #d1d5db;border-radius:0.5rem;width:100%;margin-top:1rem;margin-bottom:1rem;background:#f9fafb;display:none;">
+        <label class="login-label" for="emailInput">School Email</label>
+        <input id="emailInput" class="login-input" type="email" placeholder="Enter Email Here">
 
-      <button id="verifyOtpBtn"
-        style="width:100%;padding:0.7rem 1rem;font-size:0.95rem;border:none;border-radius:0.5rem;background:#16a34a;color:white;cursor:pointer;font-weight:600;display:none;">
-        Verify OTP
-      </button>
+        <button id="sendOtpBtn" class="login-btn login-btn-primary">
+          Send OTP
+        </button>
 
-      <p id="loginError" style="color:#dc2626;margin-top:1rem;display:none;font-size:0.85rem;text-align:center;"></p>
-    </div>
+        <input id="otpInput" class="login-input" type="text" placeholder="Enter OTP" style="display:none;margin-top:1rem;">
 
-    <div style="margin-top:1.5rem;border:1px solid #facc15;background:#fefce8;color:#92400e;padding:0.9rem 1.2rem;border-radius:0.75rem;font-size:0.8rem;max-width:360px;text-align:center;">
-      ⚠️ <strong>Restricted Access</strong><br>
-      This platform is for internal school use. As per guidelines, it should not be shared externally. For the best experience please don't use the Safari browser as the view markscheme button will not work well. If you do not recieve your OTP, please check your junk or spam folder and mark as not junk/spam or contact me on Teams.
+        <button id="verifyOtpBtn" class="login-btn login-btn-success">
+          Verify OTP
+        </button>
+
+        <p id="loginError" class="login-error"></p>
+
+        <div class="login-note">
+          <strong>Restricted Access</strong><br>
+          This platform is for internal school use. For the smoothest experience, avoid Safari when opening mark schemes. If your OTP does not arrive, check junk or spam and mark it as not spam.
+        </div>
+      </section>
     </div>
   </div>
   <div id="appContent" style="display:none;">
@@ -568,7 +853,7 @@
 
       <div class="filters-row">
         <!-- Themes -->
-        <div class="filter-group">
+        <div class="filter-group themes-group">
           <div class="filter-label">Themes</div>
           <div class="theme-list">
             <label class="theme-option">
@@ -596,7 +881,7 @@
         </div>
 
         <!-- Topics -->
-        <div class="filter-group">
+        <div class="filter-group topics-group">
           <div class="filter-label">Topics</div>
           <div class="topics-container" id="topicsContainer">
             <!-- Theme 1 -->
@@ -683,7 +968,7 @@
           </div>
         </div>
 
-        <div class="filter-group">
+        <div class="filter-group question-group">
           <div class="filter-label">Question Number</div>
           <input
             id="questionNumberInput"
@@ -755,7 +1040,7 @@
   </section>
 
   <footer>
-    Built for streamlined exam preparation
+    Built by Rayyaan Shetty for Dhirubhai Ambani International School
   </footer>
 
   <script>
@@ -1228,7 +1513,6 @@
       document.querySelector("header").style.backgroundColor = chosen;
     })();
   </script>
-</script>
 </div>
 <script>
   const allowedDomain = "@dais.edu.in";
