@@ -85,6 +85,68 @@
       color: var(--text-muted);
     }
 
+    .notes-access-card {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-decoration: none;
+      color: inherit;
+      background:
+        linear-gradient(135deg, rgba(239, 246, 255, 0.95), rgba(236, 253, 245, 0.95)),
+        #ffffff;
+      border-color: #bfdbfe;
+      transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        border-color 150ms ease;
+    }
+
+    .notes-access-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .notes-access-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 0.35rem;
+    }
+
+    .notes-access-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 650;
+      color: #0f172a;
+    }
+
+    .notes-access-copy {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #475569;
+      max-width: 46rem;
+    }
+
+    .notes-access-action {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 0.95rem;
+      border-radius: 0.75rem;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
     .login-shell {
       position: relative;
       min-height: 100vh;
@@ -492,6 +554,15 @@
         align-items: center;
       }
 
+      .notes-access-card {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .notes-access-action {
+        width: 100%;
+      }
+
       .question-group {
         max-width: none;
       }
@@ -698,6 +769,7 @@
       text-align: center;
       font-size: 0.8rem;
       color: #9ca3af;
+      overflow-wrap: anywhere;
     }
     header{
       background-color: #10b981;
@@ -1009,6 +1081,15 @@
         <button id="searchBtn" class="btn">Find Questions</button>
       </div>
     </div>
+
+    <a class="card notes-access-card" href="exclusive-notes.html" target="_blank" rel="noopener">
+      <div>
+        <div class="notes-access-eyebrow">Exclusive Notes</div>
+        <h2 class="notes-access-title">Topic-wise mark scheme notes</h2>
+        <p class="notes-access-copy">Search keywords, select multiple topics, and browse the full categorized question-and-answer notes library.</p>
+      </div>
+      <span class="notes-access-action">Get access here</span>
+    </a>
   </main>
 
   <section class="results-shell">
@@ -1060,7 +1141,7 @@
   </section>
 
   <footer>
-    Built by Rayyaan Shetty for Dhirubhai Ambani International School
+    Built by Rayyaan Shetty for Dhirubhai Ambani International School. Sourced from https://docs.google.com/document/d/104uZ5FmIsc82pGpeYBIRypYxqqhLlMsrsvNe5qJ3mzw/edit?tab=t.0#heading=h.pm09e474vn7d
   </footer>
 
   <script>
