@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exclusive Notes | ExamPlanet</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.png">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png">
+  <meta name="theme-color" content="#10b981">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --accent-light: #eff6ff;
+      --border-light: #e0e0e0;
+      --bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --surface-muted: #f9fafb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Roboto", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    header {
+      background-color: #10b981;
+      color: #ffffff;
+      padding: 1.6rem 1rem 1.75rem;
+    }
+
+    .header-inner {
+      max-width: 80rem;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+      color: #ecfdf5;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0.6rem 0 0;
+      max-width: 44rem;
+      color: #e5e7eb;
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 80rem;
+      width: 100%;
+      margin: 1.35rem auto 0;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      padding: 1.35rem 1.5rem 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      margin-top: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 1rem;
+      padding: 0.95rem 1rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-label {
+      color: #6b7280;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      margin-top: 0.3rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(160px, 0.75fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+      align-items: end;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+    }
+
+    .text-filter-input,
+    .sort-select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.7rem;
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.84rem;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .text-filter-input:focus,
+    .sort-select:focus {
+      outline: 2px solid rgba(59, 130, 246, 0.2);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .topic-area {
+      margin-top: 1.15rem;
+      border-top: 1px solid #eef2f7;
+      padding-top: 1rem;
+    }
+
+    .topic-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .topic-group {
+      min-width: 0;
+    }
+
+    .topic-group-title {
+      --theme-color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      margin-bottom: 0.55rem;
+      padding: 0.42rem 0.5rem;
+      border-radius: 0.65rem;
+      background: var(--theme-soft, rgba(59, 130, 246, 0.12));
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--theme-color);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .topic-group-title input {
+      flex: 0 0 auto;
+      accent-color: var(--theme-color);
+    }
+
+    .topic-group-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .topic-group-count {
+      margin-left: auto;
+      color: #64748b;
+      font-size: 0.72rem;
+      letter-spacing: 0;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 0.48rem;
+    }
+
+    .topic-option {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      min-width: 0;
+      padding: 0.46rem 0.55rem;
+      border-radius: 0.7rem;
+      color: #374151;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      transition: background-color 150ms ease;
+    }
+
+    .topic-option:hover {
+      background: #f9fafb;
+    }
+
+    .topic-option input {
+      flex: 0 0 auto;
+      accent-color: var(--accent);
+    }
+
+    .topic-dot {
+      width: 0.58rem;
+      height: 0.58rem;
+      flex: 0 0 auto;
+      border-radius: 9999px;
+      background: var(--topic-color, var(--accent));
+      box-shadow: 0 0 0 3px var(--topic-soft, rgba(59, 130, 246, 0.16));
+    }
+
+    .topic-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .topic-count {
+      margin-left: auto;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .actions-row {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .left-actions,
+    .right-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .toggle-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #4b5563;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .toggle-option input {
+      accent-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.7rem;
+      border: 1px solid transparent;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: #7096e8;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: #1f2937;
+    }
+
+    .processing-inline {
+      display: none;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .processing-inline.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .spinner-small {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 2px solid var(--accent);
+      border-top-color: transparent;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .results-shell {
+      margin-top: 1.2rem;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .results-meta {
+      margin-top: 0.2rem;
+      color: #6b7280;
+      font-size: 0.82rem;
+    }
+
+    .active-filter-row {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .active-filter-row.visible {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border: 1px solid #dbeafe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 9999px;
+      padding: 0.24rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+      gap: 1.45rem;
+    }
+
+    .notes-grid.comic-font .note-card {
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+    }
+
+    .note-card {
+      --topic-color: #3b82f6;
+      --topic-soft: rgba(59, 130, 246, 0.16);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border: 1px solid #e5e7eb;
+      border-left: 6px solid var(--topic-color);
+      border-radius: 1.05rem;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .notes-grid.gradient-on .note-card {
+      background:
+        linear-gradient(180deg, var(--topic-soft), rgba(255, 255, 255, 0) 7rem),
+        #ffffff;
+    }
+
+    .note-card-inner {
+      padding: 1.4rem 1.4rem 1.45rem;
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .note-topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .note-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #111827;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .note-meta {
+      color: #64748b;
+      font-size: 0.74rem;
+      font-weight: 650;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .note-question {
+      margin: 0;
+      color: #111827;
+      font-size: 0.95rem;
+      line-height: 1.48;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .note-details {
+      margin-top: auto;
+      border-top: 1px solid #eef2f7;
+      padding-top: 0.8rem;
+    }
+
+    .note-details summary {
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      list-style-position: outside;
+    }
+
+    .answer-list {
+      margin: 0.65rem 0 0;
+      padding-left: 1.1rem;
+      color: #374151;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .answer-list li + li {
+      margin-top: 0.38rem;
+    }
+
+    mark {
+      border-radius: 0.25rem;
+      padding: 0.02rem 0.16rem;
+      background: #fef3c7;
+      color: inherit;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      border: 1px dashed #cbd5e1;
+      border-radius: 1rem;
+      background: #f8fafc;
+      color: #64748b;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .pagination-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pagination-meta {
+      color: #64748b;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pagination-buttons {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 2.2rem;
+      min-height: 2.2rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.65rem;
+      background: #ffffff;
+      color: #374151;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: #1f2937;
+    }
+
+    .page-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: #2563eb;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 1020px) {
+      .stats-grid,
+      .topic-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        padding-top: 1.25rem;
+      }
+
+      .stats-grid,
+      .filters-row,
+      .topic-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .results-header,
+      .actions-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .left-actions,
+      .right-actions,
+      .pagination-row {
+        width: 100%;
+      }
+
+      .right-actions .btn,
+      .pagination-buttons {
+        flex: 1;
+      }
+
+      .pagination-buttons {
+        justify-content: stretch;
+      }
+
+      .note-topline {
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .note-meta {
+        text-align: left;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Exclusive Notes</h1>
+      <p>Topic-wise geography questions and mark scheme notes, built from the categorized question blocks.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-grid" aria-label="Notes summary">
+      <div class="stat-card">
+        <div class="stat-label">Questions</div>
+        <div class="stat-value" id="totalCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Topics</div>
+        <div class="stat-value" id="topicCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Papers</div>
+        <div class="stat-value" id="paperCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Results</div>
+        <div class="stat-value" id="filteredCount">0</div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Notes filters">
+      <h2 class="card-title">Browse notes</h2>
+      <p class="card-subtitle">Filter by topic, paper, year, and keywords from the question or answer notes.</p>
+
+      <div class="filters-row">
+        <div>
+          <label class="filter-label" for="searchInput">Keyword Search</label>
+          <input id="searchInput" class="text-filter-input" type="search" placeholder="Search population, erosion, tourism...">
+        </div>
+        <div>
+          <label class="filter-label" for="yearSelect">Year</label>
+          <select id="yearSelect" class="sort-select">
+            <option value="">All years</option>
+          </select>
+        </div>
+        <div>
+          <label class="filter-label" for="paperSelect">Paper</label>
+          <select id="paperSelect" class="sort-select">
+            <option value="">All papers</option>
+          </select>
+        </div>
+        <div>
+          <label class="filter-label" for="sortSelect">Sort</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="topic">Topic A-Z</option>
+            <option value="question">Question number</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topic-area">
+        <div class="filter-label">Topics</div>
+        <div class="topic-groups" id="topicGroups"></div>
+      </div>
+
+      <div class="actions-row">
+        <div class="left-actions">
+          <span id="loadingInline" class="processing-inline active">
+            <span class="spinner-small"></span>
+            <span>Loading notes...</span>
+          </span>
+          <label class="toggle-option">
+            <input id="expandToggle" type="checkbox">
+            <span>Open notes</span>
+          </label>
+          <label class="toggle-option">
+            <input id="comicToggle" type="checkbox">
+            <span>Comic Sans</span>
+          </label>
+          <label class="toggle-option">
+            <input id="gradientToggle" type="checkbox">
+            <span>Card gradient</span>
+          </label>
+        </div>
+        <div class="right-actions">
+          <button id="selectAllTopicsBtn" class="btn btn-secondary" type="button">All topics</button>
+          <button id="clearBtn" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-shell" aria-label="Notes results">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Question Notes</h2>
+          <div class="results-meta" id="resultsMeta">Loading notes...</div>
+        </div>
+      </div>
+      <div class="active-filter-row" id="activeFilterRow"></div>
+      <div class="notes-grid" id="notesGrid">
+        <div class="empty-state">Loading notes...</div>
+      </div>
+      <div class="pagination-row" id="paginationRow"></div>
+    </section>
+  </main>
+
+  <footer>
+    Built by Rayyaan Shetty for Dhirubhai Ambani International School. Sourced from https://docs.google.com/document/d/104uZ5FmIsc82pGpeYBIRypYxqqhLlMsrsvNe5qJ3mzw/edit?tab=t.0#heading=h.pm09e474vn7d
+  </footer>
+
+  <script>
+    (function () {
+      const DATA_FILE = "geography_questions_blocks.json";
+      const PAGE_SIZE = 8;
+      const THEME_GROUPS = [
+        {
+          title: "Theme 1",
+          color: "f97316",
+          topics: ["Population", "Migration", "Settlements"]
+        },
+        {
+          title: "Theme 2",
+          color: "3b82f6",
+          topics: ["Earthquakes and Volcanoes", "Rivers", "Coasts", "Weather", "Climate and natural vegetation"]
+        },
+        {
+          title: "Theme 3",
+          color: "10b981",
+          topics: ["Development", "Agriculture & Food Production", "Industry", "Tourism", "Energy", "Water", "Environmental risks of economic development"]
+        }
+      ];
+
+      const totalCount = document.getElementById("totalCount");
+      const topicCount = document.getElementById("topicCount");
+      const paperCount = document.getElementById("paperCount");
+      const filteredCount = document.getElementById("filteredCount");
+      const searchInput = document.getElementById("searchInput");
+      const yearSelect = document.getElementById("yearSelect");
+      const paperSelect = document.getElementById("paperSelect");
+      const sortSelect = document.getElementById("sortSelect");
+      const topicGroups = document.getElementById("topicGroups");
+      const loadingInline = document.getElementById("loadingInline");
+      const expandToggle = document.getElementById("expandToggle");
+      const comicToggle = document.getElementById("comicToggle");
+      const gradientToggle = document.getElementById("gradientToggle");
+      const selectAllTopicsBtn = document.getElementById("selectAllTopicsBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const resultsMeta = document.getElementById("resultsMeta");
+      const activeFilterRow = document.getElementById("activeFilterRow");
+      const notesGrid = document.getElementById("notesGrid");
+      const paginationRow = document.getElementById("paginationRow");
+
+      let allNotes = [];
+      let filteredNotes = [];
+      let currentPage = 1;
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegExp(value) {
+        return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function normalizeText(value) {
+        return String(value || "").toLowerCase();
+      }
+
+      function getSearchTokens() {
+        return normalizeText(searchInput.value)
+          .split(/\s+/)
+          .map(token => token.trim())
+          .filter(Boolean);
+      }
+
+      function highlightText(value) {
+        const safe = escapeHtml(value);
+        const tokens = getSearchTokens()
+          .filter(token => token.length > 1)
+          .slice(0, 8);
+
+        if (!tokens.length) return safe;
+
+        const pattern = new RegExp("(" + tokens.map(escapeRegExp).join("|") + ")", "gi");
+        return safe.replace(pattern, "<mark>$1</mark>");
+      }
+
+      function isHexColor(value) {
+        return /^[0-9a-f]{6}$/i.test(String(value || ""));
+      }
+
+      function hexToRgba(hex, opacity) {
+        if (!isHexColor(hex)) return "rgba(59, 130, 246, " + opacity + ")";
+        const value = String(hex);
+        const r = parseInt(value.slice(0, 2), 16);
+        const g = parseInt(value.slice(2, 4), 16);
+        const b = parseInt(value.slice(4, 6), 16);
+        return "rgba(" + r + ", " + g + ", " + b + ", " + opacity + ")";
+      }
+
+      function cleanPaper(value) {
+        return String(value || "")
+          .replace(/^Paper(?=\d)/, "Paper ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function getThemeForTopic(topic) {
+        return THEME_GROUPS.find(group => group.topics.includes(topic)) || {
+          title: "Other",
+          color: "64748b",
+          topics: [topic]
+        };
+      }
+
+      function getNoteId(note) {
+        return [
+          note.paper,
+          note.series,
+          note.year,
+          note.qno,
+          note.topic
+        ].join("-");
+      }
+
+      function normalizeNote(raw, index) {
+        const question = raw.question || raw.question_with_number || (raw.block_lines && raw.block_lines[0]) || "Question";
+        const answerLines = Array.isArray(raw.answer_lines)
+          ? raw.answer_lines
+          : String(raw.answer_text || "")
+            .split(/\n+/)
+            .map(line => line.trim())
+            .filter(Boolean);
+        const fullText = [
+          raw.paper,
+          raw.paper_number,
+          raw.series,
+          raw.year,
+          raw.qno,
+          raw.topic,
+          question,
+          answerLines.join(" "),
+          raw.full_block_text
+        ].join(" ");
+
+        const theme = getThemeForTopic(raw.topic || "Uncategorized");
+
+        return {
+          id: index + "-" + getNoteId(raw),
+          paper: cleanPaper(raw.paper),
+          paperNumber: raw.paper_number || "",
+          series: raw.series || "",
+          year: raw.year || "",
+          qno: Number(raw.qno) || 0,
+          topic: raw.topic || "Uncategorized",
+          theme: theme.title,
+          color: theme.color,
+          question: question,
+          answerLines: answerLines,
+          searchBlob: normalizeText(fullText)
+        };
+      }
+
+      function getTopicStats(notes) {
+        const map = new Map();
+        notes.forEach(note => {
+          if (!map.has(note.topic)) {
+            map.set(note.topic, { topic: note.topic, count: 0, color: note.color });
+          }
+          map.get(note.topic).count += 1;
+        });
+        return map;
+      }
+
+      function renderStats() {
+        const topics = new Set(allNotes.map(note => note.topic));
+        const papers = new Set(allNotes.map(note => note.paper));
+        totalCount.textContent = allNotes.length;
+        topicCount.textContent = topics.size;
+        paperCount.textContent = papers.size;
+        filteredCount.textContent = filteredNotes.length;
+      }
+
+      function renderSelectOptions() {
+        const years = Array.from(new Set(allNotes.map(note => note.year).filter(Boolean)))
+          .sort((a, b) => Number(b) - Number(a));
+        const papers = Array.from(new Set(allNotes.map(note => note.paper).filter(Boolean)))
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+        years.forEach(year => {
+          const option = document.createElement("option");
+          option.value = year;
+          option.textContent = year;
+          yearSelect.appendChild(option);
+        });
+
+        papers.forEach(paper => {
+          const option = document.createElement("option");
+          option.value = paper;
+          option.textContent = paper;
+          paperSelect.appendChild(option);
+        });
+      }
+
+      function getThemeBuckets(topicStats) {
+        const used = new Set();
+        const groups = THEME_GROUPS.map(group => {
+          const topics = group.topics
+            .filter(topic => topicStats.has(topic))
+            .map(topic => topicStats.get(topic));
+          topics.forEach(item => used.add(item.topic));
+          return { title: group.title, color: group.color, topics: topics };
+        }).filter(group => group.topics.length);
+
+        const remaining = Array.from(topicStats.values())
+          .filter(item => !used.has(item.topic))
+          .sort((a, b) => a.topic.localeCompare(b.topic));
+
+        if (remaining.length) {
+          groups.push({ title: "Other", color: "64748b", topics: remaining });
+        }
+
+        return groups;
+      }
+
+      function renderTopicFilters() {
+        const topicStats = getTopicStats(allNotes);
+        const groups = getThemeBuckets(topicStats);
+        topicGroups.innerHTML = "";
+
+        groups.forEach(group => {
+          const section = document.createElement("div");
+          section.className = "topic-group";
+
+          const title = document.createElement("label");
+          title.className = "topic-group-title";
+          title.style.setProperty("--theme-color", "#" + group.color);
+          title.style.setProperty("--theme-soft", hexToRgba(group.color, 0.14));
+
+          const themeInput = document.createElement("input");
+          themeInput.type = "checkbox";
+          themeInput.className = "theme-checkbox";
+          themeInput.value = group.title;
+          themeInput.addEventListener("change", () => {
+            section.querySelectorAll(".topic-checkbox").forEach(input => {
+              input.checked = themeInput.checked;
+            });
+            themeInput.indeterminate = false;
+            currentPage = 1;
+            applyFilters();
+          });
+
+          const titleText = document.createElement("span");
+          titleText.className = "topic-group-name";
+          titleText.textContent = group.title;
+
+          const groupCount = document.createElement("span");
+          groupCount.className = "topic-group-count";
+          groupCount.textContent = group.topics.reduce((sum, item) => sum + item.count, 0);
+
+          title.appendChild(themeInput);
+          title.appendChild(titleText);
+          title.appendChild(groupCount);
+          section.appendChild(title);
+
+          const list = document.createElement("div");
+          list.className = "topic-list";
+
+          group.topics.forEach(item => {
+            const label = document.createElement("label");
+            label.className = "topic-option";
+            label.style.setProperty("--topic-color", "#" + group.color);
+            label.style.setProperty("--topic-soft", hexToRgba(group.color, 0.16));
+
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.value = item.topic;
+            input.className = "topic-checkbox";
+            input.addEventListener("change", () => {
+              currentPage = 1;
+              applyFilters();
+            });
+
+            const dot = document.createElement("span");
+            dot.className = "topic-dot";
+
+            const name = document.createElement("span");
+            name.className = "topic-name";
+            name.textContent = item.topic;
+
+            const count = document.createElement("span");
+            count.className = "topic-count";
+            count.textContent = item.count;
+
+            label.appendChild(input);
+            label.appendChild(dot);
+            label.appendChild(name);
+            label.appendChild(count);
+            list.appendChild(label);
+          });
+
+          section.appendChild(list);
+          topicGroups.appendChild(section);
+        });
+
+        updateThemeCheckboxes();
+      }
+
+      function getSelectedTopics() {
+        return Array.from(document.querySelectorAll(".topic-checkbox:checked"))
+          .map(input => input.value);
+      }
+
+      function updateThemeCheckboxes() {
+        document.querySelectorAll(".topic-group").forEach(group => {
+          const themeInput = group.querySelector(".theme-checkbox");
+          const topicInputs = Array.from(group.querySelectorAll(".topic-checkbox"));
+          const checkedCount = topicInputs.filter(input => input.checked).length;
+
+          if (!themeInput || !topicInputs.length) return;
+
+          themeInput.checked = checkedCount === topicInputs.length;
+          themeInput.indeterminate = checkedCount > 0 && checkedCount < topicInputs.length;
+        });
+      }
+
+      function compareDate(a, b) {
+        const yearDiff = Number(a.year || 0) - Number(b.year || 0);
+        if (yearDiff !== 0) return yearDiff;
+
+        const sessionOrder = { "F/M": 1, "M/J": 2, "O/N": 3 };
+        const sessionDiff = (sessionOrder[a.series] || 99) - (sessionOrder[b.series] || 99);
+        if (sessionDiff !== 0) return sessionDiff;
+
+        const paperDiff = Number(a.paperNumber || 99) - Number(b.paperNumber || 99);
+        if (paperDiff !== 0) return paperDiff;
+
+        return a.qno - b.qno;
+      }
+
+      function sortNotes(notes) {
+        const sorted = notes.slice();
+        const sortValue = sortSelect.value;
+
+        if (sortValue === "date-asc") {
+          return sorted.sort(compareDate);
+        }
+
+        if (sortValue === "topic") {
+          return sorted.sort((a, b) => {
+            const topicDiff = a.topic.localeCompare(b.topic);
+            if (topicDiff !== 0) return topicDiff;
+            return compareDate(b, a);
+          });
+        }
+
+        if (sortValue === "question") {
+          return sorted.sort((a, b) => {
+            const questionDiff = a.qno - b.qno;
+            if (questionDiff !== 0) return questionDiff;
+            return compareDate(b, a);
+          });
+        }
+
+        return sorted.sort((a, b) => compareDate(b, a));
+      }
+
+      function applyFilters() {
+        const selectedTopics = new Set(getSelectedTopics());
+        const selectedYear = yearSelect.value;
+        const selectedPaper = paperSelect.value;
+        const tokens = getSearchTokens();
+
+        filteredNotes = allNotes.filter(note => {
+          if (selectedTopics.size && !selectedTopics.has(note.topic)) return false;
+          if (selectedYear && note.year !== selectedYear) return false;
+          if (selectedPaper && note.paper !== selectedPaper) return false;
+          if (tokens.length && !tokens.every(token => note.searchBlob.includes(token))) return false;
+          return true;
+        });
+
+        filteredNotes = sortNotes(filteredNotes);
+        renderStats();
+        updateThemeCheckboxes();
+        renderActiveFilters(selectedTopics, selectedYear, selectedPaper, tokens);
+        renderResults();
+      }
+
+      function renderActiveFilters(selectedTopics, selectedYear, selectedPaper, tokens) {
+        const chips = [];
+        selectedTopics.forEach(topic => chips.push("Topic: " + topic));
+        if (selectedYear) chips.push("Year: " + selectedYear);
+        if (selectedPaper) chips.push("Paper: " + selectedPaper);
+        if (tokens.length) chips.push("Search: " + searchInput.value.trim());
+
+        activeFilterRow.innerHTML = "";
+        activeFilterRow.classList.toggle("visible", chips.length > 0);
+
+        chips.forEach(label => {
+          const chip = document.createElement("span");
+          chip.className = "filter-chip";
+          chip.textContent = label;
+          activeFilterRow.appendChild(chip);
+        });
+      }
+
+      function renderResults() {
+        notesGrid.classList.toggle("comic-font", comicToggle.checked);
+        notesGrid.classList.toggle("gradient-on", gradientToggle.checked);
+
+        if (!filteredNotes.length) {
+          resultsMeta.textContent = "0 of " + allNotes.length + " notes shown";
+          notesGrid.innerHTML = '<div class="empty-state">No notes match those filters.</div>';
+          paginationRow.innerHTML = "";
+          return;
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filteredNotes.length / PAGE_SIZE));
+        currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+
+        const startIndex = (currentPage - 1) * PAGE_SIZE;
+        const pageNotes = filteredNotes.slice(startIndex, startIndex + PAGE_SIZE);
+        const shownStart = startIndex + 1;
+        const shownEnd = startIndex + pageNotes.length;
+        resultsMeta.textContent = "Showing " + shownStart + "-" + shownEnd + " of " + filteredNotes.length + " notes";
+
+        const openAttr = expandToggle.checked ? " open" : "";
+        notesGrid.innerHTML = pageNotes.map(note => {
+          const answers = note.answerLines.length
+            ? note.answerLines.map(line => "<li>" + highlightText(line) + "</li>").join("")
+            : "<li>No answer notes are available for this question.</li>";
+
+          return [
+            '<article class="note-card" style="--topic-color: #' + note.color + '; --topic-soft: ' + hexToRgba(note.color, 0.16) + ';">',
+              '<div class="note-card-inner">',
+                '<div class="note-topline">',
+                  '<div class="note-topic">',
+                    '<span class="topic-dot"></span>',
+                    '<span>' + escapeHtml(note.topic) + '</span>',
+                  '</div>',
+                  '<div class="note-meta">' + escapeHtml(note.paper) + '<br>Q' + escapeHtml(note.qno) + " - " + escapeHtml(note.year) + '</div>',
+                '</div>',
+                '<p class="note-question">' + highlightText(note.question) + '</p>',
+                '<details class="note-details"' + openAttr + '>',
+                  '<summary>View notes</summary>',
+                  '<ul class="answer-list">' + answers + '</ul>',
+                '</details>',
+              '</div>',
+            '</article>'
+          ].join("");
+        }).join("");
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        const pageNumbers = [];
+        const start = Math.max(1, currentPage - 2);
+        const end = Math.min(totalPages, start + 4);
+        const adjustedStart = Math.max(1, end - 4);
+
+        for (let page = adjustedStart; page <= end; page += 1) {
+          pageNumbers.push(page);
+        }
+
+        paginationRow.innerHTML = [
+          '<div class="pagination-meta">Page ' + currentPage + ' of ' + totalPages + '</div>',
+          '<div class="pagination-buttons">',
+            '<button class="page-btn" type="button" data-page="prev"' + (currentPage === 1 ? " disabled" : "") + '>Prev</button>',
+            pageNumbers.map(page => '<button class="page-btn' + (page === currentPage ? " active" : "") + '" type="button" data-page="' + page + '">' + page + '</button>').join(""),
+            '<button class="page-btn" type="button" data-page="next"' + (currentPage === totalPages ? " disabled" : "") + '>Next</button>',
+          '</div>'
+        ].join("");
+
+        paginationRow.querySelectorAll(".page-btn").forEach(button => {
+          button.addEventListener("click", () => {
+            const target = button.dataset.page;
+            if (target === "prev") {
+              currentPage -= 1;
+            } else if (target === "next") {
+              currentPage += 1;
+            } else {
+              currentPage = Number(target);
+            }
+            renderResults();
+          });
+        });
+      }
+
+      function setLoading(isLoading) {
+        loadingInline.classList.toggle("active", isLoading);
+      }
+
+      function clearFilters() {
+        searchInput.value = "";
+        yearSelect.value = "";
+        paperSelect.value = "";
+        document.querySelectorAll(".topic-checkbox").forEach(input => {
+          input.checked = false;
+        });
+        currentPage = 1;
+        applyFilters();
+      }
+
+      function selectAllTopics() {
+        document.querySelectorAll(".topic-checkbox").forEach(input => {
+          input.checked = true;
+        });
+        currentPage = 1;
+        applyFilters();
+      }
+
+      async function loadNotes() {
+        try {
+          setLoading(true);
+          const response = await fetch(DATA_FILE, { cache: "no-store" });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+
+          const data = await response.json();
+          allNotes = Array.isArray(data)
+            ? data.map(normalizeNote)
+            : [];
+
+          renderSelectOptions();
+          renderTopicFilters();
+          filteredNotes = sortNotes(allNotes);
+          applyFilters();
+        } catch (error) {
+          console.error("Failed to load notes:", error);
+          resultsMeta.textContent = "Unable to load notes.";
+          notesGrid.innerHTML = '<div class="empty-state">Unable to load geography_questions_blocks.json. Open this page through a web server or check that the JSON file is in the same folder.</div>';
+          renderStats();
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      function resetAndApplyFilters() {
+        currentPage = 1;
+        applyFilters();
+      }
+
+      searchInput.addEventListener("input", resetAndApplyFilters);
+      yearSelect.addEventListener("change", resetAndApplyFilters);
+      paperSelect.addEventListener("change", resetAndApplyFilters);
+      sortSelect.addEventListener("change", resetAndApplyFilters);
+      expandToggle.addEventListener("change", renderResults);
+      comicToggle.addEventListener("change", renderResults);
+      gradientToggle.addEventListener("change", renderResults);
+      clearBtn.addEventListener("click", clearFilters);
+      selectAllTopicsBtn.addEventListener("click", selectAllTopics);
+
+      loadNotes();
+    })();
+  </script>
+  <script>
+    (function() {
+      const colors = ["#f97316", "#3b82f6", "#10b981"];
+      const chosen = colors[Math.floor(Math.random() * colors.length)];
+      document.querySelector("header").style.backgroundColor = chosen;
+    })();
+  </script>
+</body>
+</html>
