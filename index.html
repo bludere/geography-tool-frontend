@@ -827,6 +827,9 @@
     }
 
     .login-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       padding: 0.82rem 1rem;
       font-size: 0.95rem;
@@ -834,6 +837,7 @@
       border-radius: 0.85rem;
       cursor: pointer;
       font-weight: 700;
+      text-decoration: none;
       transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease, background-color 140ms ease;
     }
 
@@ -858,6 +862,19 @@
       display: none;
       background: linear-gradient(135deg, #16a34a, #22c55e);
       color: #ffffff;
+    }
+
+    .login-btn-secondary {
+      margin-top: 0.95rem;
+      background: #ffffff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .login-btn-secondary:hover {
+      background: #eff6ff;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
     }
 
     .login-error {
@@ -893,7 +910,7 @@
           </div>
           <div class="login-hero-copy">
             <h1>Exam Planet</h1>
-            <p id="loginMsg">Fast, focused geography revision for Dhirubhai Ambani International School. Sign in with your school email to jump straight into topic practice, question targeting, and mark scheme review.</p>
+            <p id="loginMsg">Fast, focused geography revision for exam practice. This is only for my school, sorry, so sign in with your school email to jump straight into topic practice, question targeting, and mark scheme review.</p>
           </div>
         </div>
         <div class="login-feature-list">
@@ -907,7 +924,7 @@
       <section class="login-card">
         <div class="login-card-header">
           <h2>Welcome back</h2>
-          <p>Use your DAIS email to receive a one-time password and continue to the question bank.</p>
+          <p>Use your school email to receive a one-time password and continue to the question bank.</p>
         </div>
 
         <label class="login-label" for="emailInput">School Email</label>
@@ -927,8 +944,12 @@
 
         <div class="login-note">
           <strong>Restricted Access</strong><br>
-          This platform is for internal school use only due to copyright restrictions. For the smoothest experience, avoid Safari when opening mark schemes. If your OTP does not arrive, check junk or spam and mark it as not spam.
+          This platform is only for my school, sorry, though others can access the exclusive notes. It is restricted because of copyright. For the smoothest experience, avoid Safari when opening mark schemes. If your OTP does not arrive, check junk or spam and mark it as not spam.
         </div>
+
+        <a class="login-btn login-btn-secondary" href="https://examplanet.app/exclusive-notes.html" target="_blank" rel="noopener">
+          Open Exclusive Notes (Free For All)
+        </a>
       </section>
     </div>
   </div>
@@ -1141,7 +1162,7 @@
   </section>
 
   <footer>
-    Built by Rayyaan Shetty for Dhirubhai Ambani International School. Sourced from https://docs.google.com/document/d/104uZ5FmIsc82pGpeYBIRypYxqqhLlMsrsvNe5qJ3mzw/edit?tab=t.0#heading=h.pm09e474vn7d
+    Built by Rayyaan Shetty. Sourced from https://docs.google.com/document/d/104uZ5FmIsc82pGpeYBIRypYxqqhLlMsrsvNe5qJ3mzw/edit?tab=t.0#heading=h.pm09e474vn7d
   </footer>
 
   <script>
