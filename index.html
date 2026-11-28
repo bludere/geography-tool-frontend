@@ -910,25 +910,25 @@
           </div>
           <div class="login-hero-copy">
             <h1>Exam Planet</h1>
-            <p id="loginMsg">IGCSE Geography topic-based revision and targeted past-paper questions. IB Geography Paper 1 &amp; 2 access is coming soon.</p>
+            <p id="loginMsg">Fast, focused geography revision built for exam practice. Sign in with your school email to access topic-based revision, targeted past-paper questions, and organized mark scheme review. Sorry, this platform is restricted to my school only due to copyright limitations.</p>
           </div>
         </div>
         <div class="login-feature-list">
-          <span class="login-feature-chip">IGCSE + IB Geography</span>
           <span class="login-feature-chip">OTP sign-in</span>
           <span class="login-feature-chip">Topic-based search</span>
-          <span class="login-feature-chip">IB Paper Navigator · Coming Soon</span>
+          <span class="login-feature-chip">Question number filter</span>
+          <span class="login-feature-chip">Paper viewer</span>
         </div>
       </section>
 
       <section class="login-card">
         <div class="login-card-header">
           <h2>Welcome back</h2>
-          <p>Use your email to receive a one-time password and continue to the study tools.</p>
+          <p>Use your school email to receive a one-time password and continue to the question bank.</p>
         </div>
 
-        <label class="login-label" for="emailInput">Email address</label>
-        <input id="emailInput" class="login-input" type="email" placeholder="you@example.com">
+        <label class="login-label" for="emailInput">School Email</label>
+        <input id="emailInput" class="login-input" type="email" placeholder="Enter Email Here">
 
         <button id="sendOtpBtn" class="login-btn login-btn-primary">
           Send OTP
@@ -943,8 +943,8 @@
         <p id="loginError" class="login-error"></p>
 
         <div class="login-note">
-          <strong>How sign-in works</strong><br>
-          Enter an email address with an active inbox to receive your one-time code. If it does not arrive, check your spam folder. For the smoothest experience, avoid Safari when opening mark schemes.
+          <strong>Restricted Access</strong><br>
+          This platform is only for my school, sorry, though others can access the exclusive notes. It is restricted because of copyright. For the smoothest experience, avoid Safari when opening mark schemes. If your OTP does not arrive, check junk or spam and mark it as not spam.
         </div>
 
         <a class="login-btn login-btn-secondary" href="https://examplanet.app/exclusive-notes.html" target="_blank" rel="noopener">
@@ -956,7 +956,7 @@
   <div id="appContent" style="display:none;">
   <header>
     <h1>Exam Planet</h1>
-    <p>IGCSE Geography revision. IB Paper Navigator coming soon.</p>
+    <p>Pick a theme and topic, then explore questions interactively.</p>
   </header>
 
   <main>
@@ -1111,15 +1111,6 @@
       </div>
       <span class="notes-access-action">Get access here</span>
     </a>
-
-    <section class="card notes-access-card" aria-label="IB Paper Navigator announcement">
-      <div>
-        <div class="notes-access-eyebrow">IB Geography · Coming Soon</div>
-        <h2 class="notes-access-title">Paper 1 &amp; 2 Navigator</h2>
-        <p class="notes-access-copy">IB past-paper access is being prepared. Topic-based IB papers will follow.</p>
-      </div>
-      <span class="notes-access-action" aria-hidden="true">Coming soon</span>
-    </section>
   </main>
 
   <section class="results-shell">
@@ -1646,6 +1637,7 @@
   </script>
 </div>
 <script>
+  const allowedDomain = "@dais.edu.in";
   const sendOtpBtn = document.getElementById("sendOtpBtn");
   const verifyOtpBtn = document.getElementById("verifyOtpBtn");
   const otpInput = document.getElementById("otpInput");
@@ -1655,6 +1647,12 @@
 
   sendOtpBtn.addEventListener("click", async () => {
     const email = document.getElementById("emailInput").value.trim().toLowerCase();
+
+    if (!email.endsWith(allowedDomain)) {
+      loginError.innerText = "Use your school email only.";
+      loginError.style.display = "block";
+      return;
+    }
 
     loginError.style.display = "none";
 
@@ -1697,7 +1695,7 @@
 
   window.addEventListener("load", () => {
     const saved = sessionStorage.getItem("examplanet_user");
-    if (saved) {
+    if (saved && saved.endsWith(allowedDomain)) {
       loginGate.style.display = "none";
       appContent.style.display = "block";
     }
@@ -1705,4 +1703,3 @@
 </script>
 </body>
 </html>
-
