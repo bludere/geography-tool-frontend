@@ -994,6 +994,26 @@
       text-align: center;
     }
 
+    .login-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .login-stats strong {
+      color: #16a34a;
+    }
+
     .login-note {
       margin-top: 1.2rem;
       padding: 0.95rem 1rem;
@@ -1068,6 +1088,10 @@
         </button>
 
         <p id="loginError" class="login-error"></p>
+
+        <p id="usageStats" class="login-stats" style="display:none;">
+          <span>🚀</span><span id="usageStatsText"></span>
+        </p>
 
         <div class="login-note">
           <strong>Tip</strong><br>
@@ -1829,6 +1853,15 @@
         loginGate.style.display = "none";
         appContent.style.display = "block";
         sessionStorage.setItem("examplanet_user", email);
+
+        if (!sessionStorage.getItem("examplanet_tracked")) {
+          sessionStorage.setItem("examplanet_tracked", "1");
+          fetch("/api/track-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email })
+          }).catch(() => {});
+        }
       } else {
         loginError.innerText = "Invalid OTP.";
         loginError.style.display = "block";
@@ -1845,6 +1878,17 @@
       loginGate.style.display = "none";
       appContent.style.display = "block";
     }
+
+    const usageStats = document.getElementById("usageStats");
+    const usageStatsText = document.getElementById("usageStatsText");
+    fetch("/api/stats")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        usageStatsText.innerHTML = `<strong>${data.totalUsers}</strong> student${data.totalUsers === 1 ? "" : "s"} onboard &middot; <strong>${data.totalUses}</strong> sign-in${data.totalUses === 1 ? "" : "s"} so far`;
+        usageStats.style.display = "flex";
+      })
+      .catch(() => {});
   });
 </script>
 </body>
