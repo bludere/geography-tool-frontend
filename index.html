@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ExamPlanet</title>
+  <title>ExamPlanet | Targeted IGCSE Prep</title>
   <!-- Favicon / App Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.png">
@@ -150,7 +150,7 @@
     .login-shell {
       position: relative;
       min-height: 100vh;
-      padding: 2rem 1rem;
+      padding: 4.5rem 1rem 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -158,6 +158,37 @@
       background:
         radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.18), transparent 28rem),
         linear-gradient(135deg, #eefbf7 0%, #f8fbff 48%, #ffffff 100%);
+    }
+
+    .top-announcement-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 0.7rem 1rem;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+    }
+
+    .top-announcement-pill {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
     }
 
     .login-orb {
@@ -255,6 +286,78 @@
       font-size: 1.02rem;
       line-height: 1.6;
       color: #334155;
+    }
+
+    .login-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb 50%, #3b82f6 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .highlight-inline {
+      display: inline;
+      background: #fef08a;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.4rem;
+      font-weight: 750;
+      color: #0f172a;
+      border: 1px solid #fde047;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .coming-soon-banner {
+      margin-top: 1.4rem;
+      padding: 1.05rem 1.35rem;
+      border-radius: 1.15rem;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 40%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      font-size: 1.02rem;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.22);
+    }
+
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.5rem;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.35);
+      flex-shrink: 0;
+    }
+
+    .coming-soon-text {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .feature-chip-igcse {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
     }
 
     .login-feature-list {
@@ -541,7 +644,13 @@
       }
 
       .login-shell {
-        padding: 1.25rem 0.9rem;
+        padding: 4.8rem 0.9rem 1.5rem;
+      }
+
+      .top-announcement-bar {
+        font-size: 0.82rem;
+        padding: 0.6rem 0.75rem;
+        line-height: 1.35;
       }
 
       .login-hero,
@@ -885,6 +994,26 @@
       text-align: center;
     }
 
+    .login-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .login-stats strong {
+      color: #16a34a;
+    }
+
     .login-note {
       margin-top: 1.2rem;
       padding: 0.95rem 1rem;
@@ -899,6 +1028,11 @@
 </head>
 <body>
   <div id="loginGate" class="login-shell">
+    <aside class="top-announcement-bar" aria-label="Announcement">
+      <span class="top-announcement-pill">Announcement</span>
+      <span>🎯 <strong>Targeted IGCSE Prep</strong> &nbsp;&bull;&nbsp; 🚀 <strong>IB geography notes + exam papers coming soon!!</strong></span>
+    </aside>
+
     <div class="login-orb login-orb-a"></div>
     <div class="login-orb login-orb-b"></div>
 
@@ -909,11 +1043,24 @@
             <img src="assets/favicon.png" alt="Exam Planet logo">
           </div>
           <div class="login-hero-copy">
+            <div class="login-hero-badge">
+              <span>🎯</span>
+              <span>Targeted IGCSE Prep</span>
+            </div>
             <h1>Exam Planet</h1>
-            <p id="loginMsg">Fast, focused geography revision built for exam practice. Sign in with your school email to access topic-based revision, targeted past-paper questions, and organized mark scheme review. Sorry, this platform is restricted to my school only due to copyright limitations.</p>
+            <p id="loginMsg">
+              <span class="highlight-inline">Targeted IGCSE Prep</span> &mdash; fast, focused geography revision built for exam practice. Sign in to access topic-based revision, targeted past-paper questions, and organized mark scheme review.
+            </p>
+          </div>
+        </div>
+        <div class="coming-soon-banner">
+          <div class="coming-soon-badge">Coming Soon</div>
+          <div class="coming-soon-text">
+            🚀 <strong>IB geography notes + exam papers coming soon!!</strong>
           </div>
         </div>
         <div class="login-feature-list">
+          <span class="login-feature-chip feature-chip-igcse">🎯 Targeted IGCSE Prep</span>
           <span class="login-feature-chip">OTP sign-in</span>
           <span class="login-feature-chip">Topic-based search</span>
           <span class="login-feature-chip">Question number filter</span>
@@ -923,12 +1070,12 @@
 
       <section class="login-card">
         <div class="login-card-header">
-          <h2>Welcome back</h2>
-          <p>Use your school email to receive a one-time password and continue to the question bank.</p>
+          <h2>Welcome</h2>
+          <p>Enter your email to receive a one-time password and continue to the question bank.</p>
         </div>
 
-        <label class="login-label" for="emailInput">School Email</label>
-        <input id="emailInput" class="login-input" type="email" placeholder="Enter Email Here">
+        <label class="login-label" for="emailInput">Email Address</label>
+        <input id="emailInput" class="login-input" type="email" placeholder="Enter your email address">
 
         <button id="sendOtpBtn" class="login-btn login-btn-primary">
           Send OTP
@@ -942,9 +1089,13 @@
 
         <p id="loginError" class="login-error"></p>
 
+        <p id="usageStats" class="login-stats" style="display:none;">
+          <span>🚀</span><span id="usageStatsText"></span>
+        </p>
+
         <div class="login-note">
-          <strong>Restricted Access</strong><br>
-          This platform is only for my school, sorry, though others can access the exclusive notes. It is restricted because of copyright. For the smoothest experience, avoid Safari when opening mark schemes. If your OTP does not arrive, check junk or spam and mark it as not spam.
+          <strong>Tip</strong><br>
+          For the smoothest experience, avoid Safari when opening mark schemes. If your OTP does not arrive, check junk or spam and mark it as not spam.
         </div>
 
         <a class="login-btn login-btn-secondary" href="https://examplanet.app/exclusive-notes.html" target="_blank" rel="noopener">
@@ -955,8 +1106,17 @@
   </div>
   <div id="appContent" style="display:none;">
   <header>
-    <h1>Exam Planet</h1>
-    <p>Pick a theme and topic, then explore questions interactively.</p>
+    <div style="max-width: 68rem; margin: 0 auto;">
+      <div style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.4rem 1.15rem; border-radius:9999px; background:rgba(255,255,255,0.25); color:#ffffff; font-size:0.9rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.6rem; border:1px solid rgba(255,255,255,0.4);">
+        🎯 Targeted IGCSE Prep
+      </div>
+      <h1 style="margin:0;">Exam Planet</h1>
+      <p style="margin-top:0.4rem; font-size:1.02rem;">Pick a theme and topic, then explore questions interactively.</p>
+      <div style="margin-top:0.9rem; display:inline-flex; align-items:center; gap:0.65rem; padding:0.65rem 1.25rem; border-radius:1rem; background:#fffbeb; border:2px solid #f59e0b; color:#78350f; font-size:0.98rem; font-weight:750; box-shadow:0 4px 14px rgba(0,0,0,0.12);">
+        <span style="font-size:1.2rem;">🚀</span>
+        <span>IB geography notes + exam papers coming soon!!</span>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -1162,7 +1322,7 @@
   </section>
 
   <footer>
-    Built by Rayyaan Shetty, for students of the Dhirubhai Ambani International School ONLY.
+    Built by Rayyaan Shetty for students preparing for Geography exams.
   </footer>
 
   <script>
@@ -1637,7 +1797,6 @@
   </script>
 </div>
 <script>
-  const allowedDomain = "@dais.edu.in";
   const sendOtpBtn = document.getElementById("sendOtpBtn");
   const verifyOtpBtn = document.getElementById("verifyOtpBtn");
   const otpInput = document.getElementById("otpInput");
@@ -1648,27 +1807,33 @@
   sendOtpBtn.addEventListener("click", async () => {
     const email = document.getElementById("emailInput").value.trim().toLowerCase();
 
-    if (!email.endsWith(allowedDomain)) {
-      loginError.innerText = "Use your school email only.";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      loginError.innerText = "Please enter a valid email address.";
       loginError.style.display = "block";
       return;
     }
 
     loginError.style.display = "none";
 
-    const res = await fetch("https://geography-tool-worker.rayyaan-shetty.workers.dev/send-otp", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ email })
-    });
+    try {
+      const res = await fetch("https://geography-tool-worker.rayyaan-shetty.workers.dev/send-otp", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ email })
+      });
 
-    if (res.ok) {
-      otpInput.style.display = "block";
-      verifyOtpBtn.style.display = "block";
-      sendOtpBtn.disabled = true;
-      sendOtpBtn.innerText = "OTP Sent";
-    } else {
-      loginError.innerText = "Failed to send OTP.";
+      if (res.ok) {
+        otpInput.style.display = "block";
+        verifyOtpBtn.style.display = "block";
+        sendOtpBtn.disabled = true;
+        sendOtpBtn.innerText = "OTP Sent";
+      } else {
+        const errText = await res.text();
+        loginError.innerText = errText || "Failed to send OTP.";
+        loginError.style.display = "block";
+      }
+    } catch (err) {
+      loginError.innerText = "Error sending OTP. Please try again.";
       loginError.style.display = "block";
     }
   });
@@ -1677,28 +1842,53 @@
     const email = document.getElementById("emailInput").value.trim().toLowerCase();
     const otp = otpInput.value.trim();
 
-    const res = await fetch("https://geography-tool-worker.rayyaan-shetty.workers.dev/verify-otp", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ email, otp })
-    });
+    try {
+      const res = await fetch("https://geography-tool-worker.rayyaan-shetty.workers.dev/verify-otp", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ email, otp })
+      });
 
-    if (res.ok) {
-      loginGate.style.display = "none";
-      appContent.style.display = "block";
-      sessionStorage.setItem("examplanet_user", email);
-    } else {
-      loginError.innerText = "Invalid OTP.";
+      if (res.ok) {
+        loginGate.style.display = "none";
+        appContent.style.display = "block";
+        sessionStorage.setItem("examplanet_user", email);
+
+        if (!sessionStorage.getItem("examplanet_tracked")) {
+          sessionStorage.setItem("examplanet_tracked", "1");
+          fetch("/api/track-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email })
+          }).catch(() => {});
+        }
+      } else {
+        loginError.innerText = "Invalid OTP.";
+        loginError.style.display = "block";
+      }
+    } catch (err) {
+      loginError.innerText = "Error verifying OTP. Please try again.";
       loginError.style.display = "block";
     }
   });
 
   window.addEventListener("load", () => {
     const saved = sessionStorage.getItem("examplanet_user");
-    if (saved && saved.endsWith(allowedDomain)) {
+    if (saved) {
       loginGate.style.display = "none";
       appContent.style.display = "block";
     }
+
+    const usageStats = document.getElementById("usageStats");
+    const usageStatsText = document.getElementById("usageStatsText");
+    fetch("/api/stats")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        usageStatsText.innerHTML = `<strong>${data.totalUsers}</strong> student${data.totalUsers === 1 ? "" : "s"} onboard &middot; <strong>${data.totalUses}</strong> sign-in${data.totalUses === 1 ? "" : "s"} so far`;
+        usageStats.style.display = "flex";
+      })
+      .catch(() => {});
   });
 </script>
 </body>
